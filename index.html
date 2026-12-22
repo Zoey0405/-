@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渊海初阶 · 十二讲学习网站</title>
+<style>
+:root{
+  --dark:#15382f;--green:#285d4c;--gold:#b38a58;
+  --paper:#f7f8f3;--line:#dce7dd;--muted:#71867a;
+  --size:17px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:#263a30;font-family:system-ui,"Noto Sans SC",sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.side{
+  width:265px;flex:none;position:sticky;top:0;height:100vh;
+  overflow:auto;background:#102c25;color:#d8e8dd;padding:27px 16px
+}
+.logo{display:block;padding:6px 12px 27px;border-bottom:1px solid #345347}
+.logo strong{display:block;font:700 21px serif;letter-spacing:3px;color:#fff}
+.logo small{display:block;margin-top:6px;color:#92ad9d;letter-spacing:2px}
+.side-label{padding:25px 12px 9px;font-size:11px;color:#8eaa99;letter-spacing:2px}
+.nav-link{display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;font-size:13px;line-height:1.4}
+.nav-link:hover,.nav-link.active{background:#285345;color:#fff}
+.nav-link em{font:12px monospace;color:#bba175}
+.main{min-width:0;flex:1}
+.top{
+  position:sticky;top:0;z-index:10;height:65px;background:#fafbf8;
+  border-bottom:1px solid var(--line);display:flex;align-items:center;
+  justify-content:space-between;padding:0 clamp(18px,4vw,60px)
+}
+.top strong{font-size:13px}
+.actions{display:flex;gap:8px}
+.btn{
+  border:1px solid #cbdacb;background:#fff;color:var(--dark);
+  padding:9px 13px;border-radius:7px;font-size:12px
+}
+.btn:hover{background:#edf4ec}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.page{max-width:1050px;margin:auto;padding:38px clamp(18px,4vw,60px) 90px}
+.hero{
+  padding:clamp(28px,5vw,62px);border-radius:16px;background:#163d32;
+  color:white;position:relative;overflow:hidden
+}
+.hero:after{
+  content:"";position:absolute;width:370px;height:370px;border:1px solid #71917c;
+  border-radius:50%;right:-100px;top:-180px;opacity:.45
+}
+.eyebrow{font:700 11px system-ui;letter-spacing:3px;color:#c6a373}
+.hero h1{font:700 clamp(36px,5vw,62px)/1.22 serif;margin:20px 0;letter-spacing:2px}
+.hero p{max-width:560px;color:#c7d9cb;line-height:1.9;font-size:14px}
+.hero .btn{margin-top:22px}
+h2.section-title{font:700 25px serif;margin:42px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:19px;min-height:143px;transition:.2s
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #21422d15}
+.card small{color:var(--gold);font:700 11px monospace}
+.card h3{font:700 18px/1.5 serif;margin:12px 0}
+.card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.lesson-head{border-bottom:1px solid var(--line);padding:8px 0 30px}
+.lesson-head h1{font:700 clamp(32px,4vw,48px)/1.35 serif;margin:15px 0}
+.lesson-head p{color:var(--muted);line-height:1.8}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:40px}
+.article{
+  min-width:0;font-family:"Noto Serif SC","Source Han Serif SC",serif;
+  font-size:var(--size);line-height:2.05
+}
+.article h2{font-size:26px;line-height:1.45;color:var(--dark);margin:52px 0 20px;scroll-margin-top:85px}
+.article h2:before{content:"";display:inline-block;width:5px;height:24px;background:var(--gold);vertical-align:-4px;margin-right:12px;border-radius:3px}
+.article h3{font-size:20px;margin:34px 0 10px;color:var(--green)}
+.article p{margin:15px 0}
+.article ul,.article ol{padding-left:1.8em}
+.article li{margin:7px 0}
+.article b,.article strong{color:#174b3b}
+.article .quote,.article blockquote{
+  background:#eff1ea;border-left:4px solid var(--gold);
+  padding:17px 22px;margin:22px 0;color:#47584e
+}
+.article .quote p,.article blockquote p{margin:5px 0;text-indent:0}
+.article .jinyi{
+  background:#edf6ed;border:1px solid #d8e9d9;
+  border-radius:9px;padding:17px 22px;margin:23px 0
+}
+.article .jinyi p,.article .kaichang p{text-indent:0}
+.article .kaichang{
+  background:#fbf1e5;border:1px solid #efdfca;
+  border-radius:9px;padding:17px 22px;margin:26px 0
+}
+.article .tag{font-weight:bold;color:#2d6b45}
+.article table,.diagram table{border-collapse:collapse;width:100%;font:14px/1.6 system-ui;margin:16px 0}
+.article th,.article td,.diagram th,.diagram td{border:1px solid #d8e5d9;padding:9px 12px;text-align:left}
+.article th,.diagram th{background:#eaf2e9}
+.article .tiangan,.article .dizhi,.article .wuxing,.article .zhuzhu,.article .canggan,.article .dayun{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0
+}
+.article .gan,.article .zhi,.article .wx,.article .zhu,.article .cg,.article .dy{
+  background:#e5eee3;border:1px solid #cbddcb;border-radius:9px;
+  padding:10px 14px;text-align:center
+}
+.article .gan,.article .zhi,.article .wx{font-size:22px;font-weight:bold;min-width:48px}
+.article .zhu-gan,.article .zhu-zhi{font-size:26px;font-weight:bold;line-height:1.4}
+.article .zhu-title,.article .cg-name,.article .dy-age{font-size:13px;color:var(--muted)}
+.diagram{background:#edf4ec;border:1px solid #d5e4d7;border-radius:12px;padding:22px;margin:28px 0}
+.diagram h3{font:700 19px serif;margin:0 0 6px}
+.diagram p{font:12px/1.7 system-ui;color:var(--muted);margin:0 0 17px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.node{background:white;border:1px solid #cddfce;border-radius:8px;padding:10px 13px;font:700 13px system-ui}
+.arrow{color:var(--gold)}
+.toc{position:sticky;top:90px;align-self:start;border-left:1px solid var(--line);padding-left:16px}
+.toc strong{font-size:11px;color:var(--gold);letter-spacing:2px}
+.toc a{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin:11px 0}
+.toc a:hover{color:var(--green)}
+.pager{border-top:1px solid var(--line);margin-top:55px;padding-top:22px;display:flex;justify-content:space-between;gap:15px}
+.pager a{background:#fff;border:1px solid var(--line);padding:12px 15px;border-radius:8px;font-size:13px}
+.import-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin:28px 0}
+.import-panel h2{font:700 23px serif;margin:0 0 10px}
+.import-panel p{font-size:13px;line-height:1.8;color:var(--muted)}
+textarea{
+  width:100%;min-height:190px;resize:vertical;border:1px solid #ccdbce;
+  border-radius:8px;padding:14px;background:#fcfdfa;outline-color:var(--green);
+  font:13px/1.6 monospace
+}
+.search{width:min(260px,34vw);padding:9px 12px;border:1px solid #cbdacb;border-radius:7px;background:#fff}
+.note{font-size:12px;color:#7a806f;line-height:1.8;background:#f6f5e9;border:1px solid #e7e4c9;padding:13px 16px;border-radius:7px}
+#status{font-size:12px;color:var(--green);margin-left:10px}
+@media(max-width:900px){.reader{grid-template-columns:1fr}.toc{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+  .layout{display:block}.side{position:static;width:auto;height:auto;padding:15px;max-height:220px}
+  .side-label{display:none}.side nav{display:flex;overflow-x:auto;gap:3px}.nav-link{white-space:nowrap}
+  .top{height:auto;min-height:62px;padding:10px 16px;gap:8px}
+  .search{width:120px}.actions{flex-wrap:wrap;justify-content:flex-end}
+  .page{padding:22px 16px 70px}.grid{grid-template-columns:1fr}
+  .article h2{font-size:23px}.article{font-size:calc(var(--size) - 1px)}
+}
+</style>
+</head>
+<body>
+<!-- 导出的网页会把这里的 null 替换成内嵌的十二讲正文 -->
+<script id="course-data" type="application/json">null</script>
+
+<div class="layout">
+  <aside class="side">
+    <a class="logo" href="#home"><strong>渊海初阶</strong><small>十二讲 · 学习地图</small></a>
+    <div class="side-label">课程目录</div>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <strong id="location">课程首页</strong>
+      <div class="actions">
+        <input class="search" id="search" type="search" placeholder="搜索课程正文">
+        <button class="btn" id="font">字号 A+</button>
+        <button class="btn" id="export">导出完整网站</button>
+      </div>
+    </header>
+    <main id="app"></main>
+  </div>
+</div>
+
+<script>
+const embedded = JSON.parse(document.getElementById("course-data").textContent);
+let lessons = embedded || JSON.parse(localStorage.getItem("yuanhai-lessons") || "[]");
+let fontSize = Number(localStorage.getItem("yuanhai-font-size") || 17);
+document.documentElement.style.setProperty("--size", fontSize + "px");
+
+const app = document.getElementById("app");
+const nav = document.getElementById("nav");
+const search = document.getElementById("search");
+
+const chineseNumbers = {
+  "一":1,"二":2,"三":3,"四":4,"五":5,"六":6,
+  "七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12
+};
+
+const diagrams = [
+  {title:"四柱的组成",hint:"出生的年、月、日、时，各用两个干支字表示。",nodes:["年柱","月柱","日柱","时柱"]},
+  {title:"六十甲子的循环",hint:"天干与地支按顺序同步前进，六十组后回到甲子。",nodes:["甲子","乙丑","丙寅","……","癸亥","甲子"]},
+  {title:"四柱示例",hint:"第三讲贯穿使用的示例。",nodes:["庚午","壬午","庚寅","辛巳"]},
+  {title:"五行相生",hint:"对照正文中的五行相克顺序阅读。",nodes:["木","火","土","金","水","木"]},
+  {title:"天干的阴阳配对",hint:"同一五行有阳干与阴干。",nodes:["甲／乙","丙／丁","戊／己","庚／辛","壬／癸"]},
+  {title:"地支藏干示例",hint:"不同地支藏有一个、两个或三个天干。",nodes:["子→癸","午→丁、己","寅→甲、丙、戊"]},
+  {title:"十神的五组关系",hint:"每组再按阴阳关系细分。",nodes:["同我","生我","我生","我克","克我"]},
+  {title:"日主强弱",hint:"原文以生扶与泄耗克解释强弱。",nodes:["日主","印星／比劫","食伤／财星／官杀"]},
+  {title:"十年一步大运",hint:"原文用道路比喻大运。",nodes:["第一步","第二步","第三步","……"]},
+  {title:"大运与流年",hint:"原文比喻：大运是大气候，流年是每年的天气。",nodes:["原局","大运·十年","流年·一年"]},
+  {title:"原文中的取格步骤",hint:"按月令、藏干和透干理解讲稿的解释顺序。",nodes:["月支","藏干","透干","格局"]},
+  {title:"十二讲学习路径",hint:"从基本符号到关系，再到原文的应用框架。",nodes:["基础","结构","大运流年","格局","总论"]}
+];
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&","<":"<",">":">",'"':""","'":"'"
+  })[c]);
+}
+function url(n){return "#lesson-" + String(n).padStart(2,"0")}
+
+function sanitizeBody(doc){
+  const body = doc.body.cloneNode(true);
+  body.querySelectorAll("script,style,iframe,object,embed").forEach(el=>el.remove());
+  body.querySelectorAll("*").forEach(el=>{
+    [...el.attributes].forEach(attr=>{
+      if(attr.name.toLowerCase().startsWith("on"))el.removeAttribute(attr.name);
+      if(["href","src"].includes(attr.name.toLowerCase()) &&
+         /^\s*javascript:/i.test(attr.value))el.removeAttribute(attr.name);
+    });
+  });
+  return body;
+}
+
+function importLessons(raw){
+  const chunks = raw.match(/<!doctype\s+html[\s\S]*?<\/html\s*>/gi);
+  if(!chunks || chunks.length !== 12){
+    throw new Error("需要一次粘贴完整的 12 份 HTML；当前识别到 " + (chunks?.length || 0) + " 份。");
+  }
+  const parsed = chunks.map(chunk=>{
+    const doc = new DOMParser().parseFromString(chunk,"text/html");
+    const fullTitle = doc.title.trim();
+    const label = fullTitle.match(/第(十二|十一|十|九|八|七|六|五|四|三|二|一)讲/);
+    if(!label)throw new Error("有一讲无法从标题识别讲次：" + fullTitle);
+    const number = chineseNumbers[label[1]];
+    const body = sanitizeBody(doc);
+    const h1 = body.querySelector("h1");
+    const subtitle = body.querySelector("p.subtitle");
+    const title = fullTitle.replace(/^.*?第.+?讲[:：]\s*/,"");
+    const subtitleText = subtitle?.textContent.trim() || "";
+    h1?.remove();
+    subtitle?.remove();
+    return {number,title,subtitle:subtitleText,body:body.innerHTML};
+  }).sort((a,b)=>a.number-b.number);
+
+  const actual = parsed.map(x=>x.number).join(",");
+  if(actual !== "1,2,3,4,5,6,7,8,9,10,11,12"){
+    throw new Error("讲次不完整或有重复：" + actual);
+  }
+  return parsed;
+}
+
+function diagram(number){
+  const d = diagrams[number-1];
+  return `<div class="diagram">
+    <h3>${escapeHTML(d.title)}</h3>
+    <p>${escapeHTML(d.hint)}</p>
+    <div class="flow">${d.nodes.map((node,i)=>
+      `${i?'<span class="arrow">→</span>':""}<span class="node">${escapeHTML(node)}</span>`
+    ).join("")}</div>
+  </div>`;
+}
+
+function extraChart(number){
+  if(number===4)return `<div class="diagram">
+    <h3>五行相克</h3><p>与上方相生图对照。</p>
+    <div class="flow">${["木","土","水","火","金","木"].map((x,i)=>
+      `${i?'<span class="arrow">→</span>':""}<span class="node">${x}</span>`
+    ).join("")}</div></div>`;
+
+  if(number===7)return `<div class="diagram"><h3>十神对照表</h3>
+    <p>以日主为中心，按五行关系和阴阳异同区分。</p>
+    <table><tr><th>关系</th><th>阴阳相同</th><th>阴阳不同</th></tr>
+    <tr><td>同我</td><td>比肩</td><td>劫财</td></tr>
+    <tr><td>生我</td><td>偏印</td><td>正印</td></tr>
+    <tr><td>我生</td><td>食神</td><td>伤官</td></tr>
+    <tr><td>我克</td><td>偏财</td><td>正财</td></tr>
+    <tr><td>克我</td><td>七杀</td><td>正官</td></tr></table></div>`;
+
+  if(number===10)return `<div class="diagram"><h3>大运 × 流年</h3>
+    <p>根据原文“公司与项目”的比方整理。</p>
+    <table><tr><th>大运</th><th>流年</th><th>原文想表达的情况</th></tr>
+    <tr><td>好</td><td>好</td><td>长期背景与这一年都较顺</td></tr>
+    <tr><td>好</td><td>差</td><td>长期背景好，这一年可能有波折</td></tr>
+    <tr><td>差</td><td>好</td><td>长期背景一般，这一年有所缓和</td></tr>
+    <tr><td>差</td><td>差</td><td>长期与当年都较难</td></tr></table></div>`;
+
+  return "";
+}
+
+function drawNav(active){
+  nav.innerHTML = lessons.map(l=>`
+    <a class="nav-link ${l.number===active?"active":""}" href="${url(l.number)}">
+      <em>${String(l.number).padStart(2,"0")}</em>
+      <span>${escapeHTML(l.title)}</span>
+    </a>`).join("");
+}
+
+function renderHome(){
+  document.getElementById("location").textContent="课程首页";
+  document.title="渊海初阶 · 十二讲学习网站";
+  drawNav(0);
+  app.innerHTML=`<div class="page">
+    <section class="hero">
+      <div class="eyebrow">YUAN HAI · FOUNDATION COURSE</div>
+      <h1>渊海初阶<br>十二讲学习地图</h1>
+      <p>从天干地支、四柱、五行阴阳，到十神、日主、大运、流年与格局。点击讲次，阅读完整讲稿与配套图解。</p>
+      ${lessons.length?`<a class="btn primary" href="#lesson-01">开始第一讲 →</a>`:""}
+    </section>
+
+    ${!lessons.length?`
+      <section class="import-panel">
+        <h2>导入十二讲原始 HTML</h2>
+        <p>把 12 份 HTML 连续粘贴到下面。系统会按“第一讲”到“第十二讲”自动排序，保留正文中的段落、引文、列表与原有图表。</p>
+        <textarea id="source" placeholder="在此粘贴全部十二讲 HTML……"></textarea>
+        <p><button class="btn primary" id="import">生成课程</button>
+        <span id="status"></span></p>
+      </section>`:""}
+
+    <h2 class="section-title">十二讲目录</h2>
+    <div class="grid">${lessons.map(l=>`
+      <a class="card" href="${url(l.number)}">
+        <small>LECTURE ${String(l.number).padStart(2,"0")}</small>
+        <h3>${escapeHTML(l.title)}</h3>
+        <p>阅读原文、图解与相关表格 →</p>
+      </a>`).join("")}</div>
+    ${lessons.length?`<p class="note">正文按导入的 HTML 呈现。涉及性格、关系和运势的判断属于讲稿观点，不宜作为现实决策的唯一依据。</p>`:""}
+  </div>`;
+
+  document.getElementById("import")?.addEventListener("click",()=>{
+    const status=document.getElementById("status");
+    try{
+      lessons=importLessons(document.getElementById("source").value);
+      localStorage.setItem("yuanhai-lessons",JSON.stringify(lessons));
+      renderHome();
+    }catch(error){status.textContent=error.message}
+  });
+  window.scrollTo(0,0);
+}
+
+function renderLesson(number){
+  const lesson=lessons.find(x=>x.number===number);
+  if(!lesson){renderHome();return}
+  document.getElementById("location").textContent=`第 ${number} 讲`;
+  document.title=`第${number}讲 · ${lesson.title} | 渊海初阶`;
+  drawNav(number);
+
+  const sectionNames=[...lesson.body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+    .map((match,i)=>({id:"section-"+i,text:match[1].replace(/<[^>]*>/g,"")}));
+  let sectionIndex=0;
+  const body=lesson.body.replace(/<h2(\s[^>]*)?>/gi,(_,attrs="")=>
+    `<h2${attrs} id="section-${sectionIndex++}">`);
+
+  app.innerHTML=`<div class="page">
+    <header class="lesson-head">
+      <div class="eyebrow">LECTURE ${String(number).padStart(2,"0")} / 12</div>
+      <h1>${escapeHTML(lesson.title)}</h1>
+      <p>${escapeHTML(lesson.subtitle)}</p>
+    </header>
+    <div class="reader">
+      <article class="article">
+        ${diagram(number)}${extraChart(number)}
+        ${body}
+        <div class="pager">
+          ${number>1?`<a href="${url(number-1)}">← 上一讲</a>`:"<span></span>"}
+          ${number<12?`<a href="${url(number+1)}">下一讲 →</a>`:"<span></span>"}
+        </div>
+      </article>
+      <aside class="toc">
+        <strong>本讲目录</strong>
+        ${sectionNames.map(s=>
+          `<a href="#${s.id}" data-section="${s.id}">${escapeHTML(s.text)}</a>`
+        ).join("")}
+      </aside>
+    </div>
+  </div>`;
+
+  app.querySelectorAll("[data-section]").forEach(link=>{
+    link.addEventListener("click",event=>{
+      event.preventDefault();
+      document.getElementById(link.dataset.section)?.scrollIntoView({behavior:"smooth"});
+    });
+  });
+  window.scrollTo(0,0);
+}
+
+function route(){
+  const match=location.hash.match(/^#lesson-(\d{2})$/);
+  if(match)renderLesson(Number(match[1]));
+  else renderHome();
+}
+
+window.addEventListener("hashchange",route);
+document.getElementById("font").addEventListener("click",()=>{
+  fontSize=fontSize>=21?16:fontSize+1;
+  document.documentElement.style.setProperty("--size",fontSize+"px");
+  localStorage.setItem("yuanhai-font-size",String(fontSize));
+});
+search.addEventListener("input",()=>{
+  const query=search.value.trim();
+  if(!query)return route();
+  document.getElementById("location").textContent="搜索结果";
+  drawNav(0);
+  const found=lessons.filter(l=>
+    (l.title+" "+l.body.replace(/<[^>]*>/g," ")).includes(query));
+  app.innerHTML=`<div class="page"><h2 class="section-title">搜索“${escapeHTML(query)}”</h2>
+    <div class="grid">${found.map(l=>`
+      <a class="card" href="${url(l.number)}">
+        <small>LECTURE ${String(l.number).padStart(2,"0")}</small>
+        <h3>${escapeHTML(l.title)}</h3>
+        <p>点击阅读相关讲次 →</p>
+      </a>`).join("")}</div>
+    ${found.length?"":'<p class="note">没有找到相关讲次。</p>'}</div>`;
+});
+document.getElementById("export").addEventListener("click",()=>{
+  if(lessons.length!==12){
+    alert("请先导入完整的十二讲。");
+    return;
+  }
+  const copy=document.documentElement.cloneNode(true);
+  const safeJSON=JSON.stringify(lessons).replace(/</g,"\\u003c");
+  copy.querySelector("#course-data").textContent=safeJSON;
+  const finalHTML="<!doctype html>
+"+copy.outerHTML;
+  const file=new Blob([finalHTML],{type:"text/html;charset=utf-8"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(file);
+  link.download="渊海初阶-十二讲学习网站.html";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+});
+route();
+</script>
+</body>
+</html>
